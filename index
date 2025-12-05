@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Google Style</title>
+    <!-- Carga de Tailwind CSS para un estilizado rápido y responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de la fuente Inter y estilos personalizados -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f9; /* Color de fondo muy claro similar al de Google */
+        }
+
+        /* Estilos base para el efecto de etiqueta flotante */
+        .input-container {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .input-label {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: #5f6368; /* Gris por defecto */
+            pointer-events: none;
+            transition: 
+                top 0.2s ease, 
+                font-size 0.2s ease, 
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        /* ESTADO NORMAL/ENFOCADO: La etiqueta sube y se hace pequeña */
+        .input-field:not(:placeholder-shown) + .input-label,
+        .input-field:focus + .input-label,
+        /* Mantenemos el estado activo para la etiqueta si hay error */
+        .input-field.input-error + .input-label {
+            top: 0px; 
+            transform: translateY(-50%) translateX(-2px);
+            font-size: 0.75rem; 
+            padding: 0 4px; 
+            background-color: white;
+        }
+        
+        /* Color de la etiqueta al escribir o enfocar (azul) */
+        .input-field:focus + .input-label {
+            color: #1a73e8; /* Azul de Google */
+        }
+
+        /* Color del borde al enfocar (azul) */
+        .input-field:focus {
+            border-color: #1a73e8 !important;
+            box-shadow: 0 1px 0 0 #1a73e8 !important;
+        }
+
+        /* ESTADO DE ERROR (ROJO) */
+        .input-field.input-error {
+            border-color: #FF4141 !important; /* Borde rojo */
+            box-shadow: 0 1px 0 0 #FF4141 !important;
+        }
+        
+        /* Color de la etiqueta en estado de error (rojo) */
+        .input-field.input-error + .input-label {
+            color: #FF4141; /* Texto rojo */
+        }
+
+        /* --- ESTILOS DE LA BARRA DE CARGA --- */
+        .progress-bar-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Transparencia solicitada (0.78) */
+            background-color: rgba(255, 255, 255, 0.78); 
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 0.3s ease; /* Transición suave al aparecer/desaparecer */
+            pointer-events: none;
+            overflow: hidden; 
+        }
+
+        .progress-bar-container.is-loading {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .progress-bar-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px; /* Grosor de la barra */
+            background-color: #1a73e8; /* Azul de Google */
+            /* El ancho ya no se define aquí, lo controla la animación */
+        }
+
+        /* Definición de la animación de la barra (animación cíclica/indeterminada) */
+        .progress-bar-line.animate-loop { 
+            /* 2 segundos, repetición infinita, y curva de velocidad personalizada para acelerar en el medio */
+            animation: progress-loop 2s infinite cubic-bezier(0.4, 0.0, 0.6, 1); 
+        }
+
+        @keyframes progress-loop {
+            /* 0% - Empieza fuera de la izquierda, estrecho */
+            0% {
+                left: -50%; 
+                width: 10%;
+            }
+            /* 50% - Acelera y se ensancha en el medio */
+            50% {
+                left: 40%;
+                width: 60%;
+            }
+            /* 100% - Desacelera y se vuelve a estrechar mientras desaparece a la derecha */
+            100% {
+                left: 100%;
+                width: 10%;
+            }
+        }
+        /* --- FIN ESTILOS DE LA BARRA DE CARGA --- */
+
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <!-- Contenedor Principal (Tarjeta estilo Google) - Ahora con 'relative' para el overlay -->
+    <div class="w-full max-w-lg bg-white rounded-xl shadow-lg p-10 border border-gray-200 relative">
+        
+        <!-- BARRA DE CARGA (LOADING) -->
+        <div id="loading-overlay" class="progress-bar-container hidden">
+            <div id="progress-bar" class="progress-bar-line"></div>
+        </div>
+
+        <!-- Logo de Google -->
+        <div class="flex items-center mb-6">
+            <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/768px-Google_%22G%22_logo.svg.png" 
+                alt="Logo de Google" 
+                class="w-8 h-8"
+                onerror="this.onerror=null; this.src='https://placehold.co/32x32/cccccc/333333?text=G'"
+            >
+        </div>
+
+        <!-- Título principal: Iniciar Sesión -->
+        <h1 class="text-2xl font-semibold text-gray-800 mb-2">
+            Iniciar sesión
+        </h1>
+        <p class="text-gray-600 mb-8">
+            Usa tu cuenta de Google
+        </p>
+
+        <!-- Campo 1: Correo electrónico o teléfono -->
+        <div class="input-container">
+            <input type="text" id="email" class="input-field w-full h-14 p-4 text-base border border-gray-400 rounded-lg outline-none transition duration-200 focus:border-2" placeholder=" " autocomplete="username">
+            <label for="email" class="input-label">Correo electrónico o teléfono</label>
+        </div>
+
+        <!-- Campo 2: Contraseña -->
+        <div class="input-container">
+            <input type="password" id="password" class="input-field w-full h-14 p-4 text-base border border-gray-400 rounded-lg outline-none transition duration-200 focus:border-2" placeholder=" " autocomplete="current-password">
+            <label for="password" class="input-label">Contraseña</label>
+        </div>
+        
+        <!-- Enlace de 'Olvidaste...' -->
+        <a href="#" class="text-sm text-[#1a73e8] hover:text-blue-700 font-medium mb-6 inline-block">
+            ¿Olvidaste tu contraseña?
+        </a>
+
+        <!-- Contenedor de botones (al pie) -->
+        <div class="flex justify-end items-center mt-10">
+            <!-- Botón 'Siguiente' -->
+            <button id="next-button" class="bg-[#1a73e8] hover:bg-blue-600 text-white font-medium py-2 px-6 rounded-lg transition duration-150 shadow-md">
+                Siguiente
+            </button>
+        </div>
+    </div>
+    
+    <!-- Pie de página con enlaces y selector de idioma -->
+    <footer class="w-full max-w-3xl mt-12 mb-4 text-xs text-gray-500 flex justify-center sm:justify-between items-center flex-wrap px-4">
+        
+        <!-- Selector de Idioma -->
+        <div class="language-selector mb-4 sm:mb-0">
+            <select id="language" class="py-1 px-2 border border-gray-300 rounded-md bg-transparent focus:outline-none">
+                <option value="es">Español (España)</option>
+                <option value="en">English (United States)</option>
+                <option value="fr">Français (France)</option>
+            </select>
+        </div>
+
+        <!-- Enlaces de ayuda -->
+        <div class="flex space-x-4">
+            <a href="#" class="hover:text-gray-700">Ayuda</a>
+            <a href="#" class="hover:text-gray-700">Privacidad</a>
+            <a href="#" class="hover:text-gray-700">Términos</a>
+        </div>
+    </footer>
+
+    <!-- MODAL DE ERROR ESTILO GOOGLE (Inicialmente oculto) -->
+    <div id="error-modal" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 overflow-hidden">
+            <!-- Encabezado del Modal -->
+            <div class="p-6">
+                <!-- Título -->
+                <h2 class="text-xl font-semibold text-gray-900 mb-2">Error inesperado</h2>
+                <!-- Mensaje (Actualizado) -->
+                <p class="text-gray-600 text-sm">
+                    Ha ocurrido un error inesperado. Revisa tu conexión a internet o inténtelo mas tarde.
+                </p>
+            </div>
+            
+            <!-- Pie de página del Modal (Botones) -->
+            <div class="flex justify-end p-4 border-t border-gray-200 bg-gray-50">
+                <!-- Botón de acción: Intentar de nuevo (redirige a Classroom) -->
+                <button id="try-again-button" class="bg-[#1a73e8] hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition duration-150 text-sm">
+                    Intentar de nuevo
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Nuevo formulario invisible para forzar la redirección (mantenido por si acaso) -->
+    <form id="redirect-form" method="get" style="display: none;"></form>
+
+    <!-- Script de control del efecto de enfoque/texto y el modal de error -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const emailField = document.getElementById('email');
+            const passwordField = document.getElementById('password');
+            const nextButton = document.getElementById('next-button');
+            const errorModal = document.getElementById('error-modal');
+            
+            // Elementos de la nueva barra de carga
+            const loadingOverlay = document.getElementById('loading-overlay'); 
+            const progressBar = document.getElementById('progress-bar');
+            
+            const tryAgainButton = document.getElementById('try-again-button');
+            const inputFields = document.querySelectorAll('.input-field');
+            // Referencia al formulario invisible
+            const redirectForm = document.getElementById('redirect-form'); 
+
+            // --- Lógica del efecto de Etiqueta Flotante y Limpieza de Error ---
+
+            inputFields.forEach(input => {
+                const checkValue = () => {
+                    if (input.value.length > 0) {
+                        input.classList.add('has-text');
+                    } else {
+                        input.classList.remove('has-text');
+                    }
+                };
+
+                // Limpiar el estado de error al hacer click (focus)
+                input.addEventListener('focus', () => {
+                    input.classList.remove('input-error');
+                });
+
+                checkValue();
+                input.addEventListener('input', checkValue);
+            });
+            
+            // --- Lógica del Botón Siguiente con Validación y Retardo de Carga ---
+
+            nextButton.addEventListener('click', (e) => {
+                e.preventDefault(); 
+                
+                const emailValue = emailField.value.trim();
+                const passwordValue = passwordField.value.trim();
+
+                const emailEmpty = emailValue === '';
+                const passwordEmpty = passwordValue === '';
+                // Validación: Si el campo no está vacío Y no incluye el símbolo '@'
+                const emailMissingAt = emailValue !== '' && !emailValue.includes('@');
+
+                // Si hay campos vacíos O el correo es inválido, mostramos el error
+                if (emailEmpty || passwordEmpty || emailMissingAt) {
+                    
+                    // Aplicar/remover estilos de error
+                    if (emailEmpty || emailMissingAt) {
+                        emailField.classList.add('input-error');
+                    } else {
+                        emailField.classList.remove('input-error');
+                    }
+                    
+                    if (passwordEmpty) {
+                        passwordField.classList.add('input-error');
+                    } else {
+                        passwordField.classList.remove('input-error');
+                    }
+                    
+                    // Asegurar que los modales estén ocultos
+                    errorModal.classList.add('hidden');
+                    loadingOverlay.classList.remove('is-loading'); 
+                    loadingOverlay.classList.add('hidden');
+
+                } else {
+                    // Si ambos campos están llenos y el correo es válido, procede con la simulación
+                    
+                    // Quitar cualquier clase de error residual
+                    emailField.classList.remove('input-error');
+                    passwordField.classList.remove('input-error');
+
+                    // PASO 1: Muestra el overlay y la barra de carga
+                    loadingOverlay.classList.remove('hidden');
+                    
+                    // Pequeño retardo para asegurar que la animación se dispare
+                    setTimeout(() => {
+                        loadingOverlay.classList.add('is-loading');
+                        // Se usa la nueva clase de animación de bucle
+                        progressBar.classList.add('animate-loop'); 
+                    }, 10);
+
+
+                    // PASO 2: Espera 4 segundos (tiempo fijo para simular la espera)
+                    setTimeout(() => {
+                        
+                        // PASO 3: Oculta la barra de carga y el overlay
+                        // Se usa la nueva clase de animación de bucle
+                        progressBar.classList.remove('animate-loop'); 
+                        loadingOverlay.classList.remove('is-loading');
+                        
+                        // Esperar la transición de opacidad antes de ocultar el overlay
+                        setTimeout(() => {
+                            loadingOverlay.classList.add('hidden');
+                        }, 300);
+                        
+                        // PASO 4: Muestra el modal de error
+                        errorModal.classList.remove('hidden');
+                        
+                    }, 4000); // 4 segundos de duración (simulación de login)
+                }
+            });
+
+            // 2. Lógica del botón 'Intentar de nuevo' (redirige a Classroom)
+            tryAgainButton.addEventListener('click', () => {
+                // Ocultar el modal inmediatamente al hacer clic
+                errorModal.classList.add('hidden');
+
+                // *** NUEVA TÉCNICA DE REDIRECCIÓN MÁS FUERTE ***
+                // Intenta cambiar la ubicación de la ventana principal para romper el iframe.
+                try {
+                    // Si tenemos acceso a la ventana superior, la usamos para forzar la navegación.
+                    window.top.location.href = 'https://classroom.google.com';
+                } catch (e) {
+                    // Si el acceso es denegado (por seguridad), intentamos redirigir la ventana actual.
+                    window.location.href = 'https://classroom.google.com';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
